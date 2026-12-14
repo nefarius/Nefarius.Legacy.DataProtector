@@ -5,3 +5,23 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    # Each target framework pins its own major. Servicing patches still flow;
+    # a new major is taken only when a target framework is added by hand.
+    ignore:
+      - dependency-name: "Microsoft.AspNetCore.DataProtection*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "Microsoft.EntityFrameworkCore*"
+        update-types: ["version-update:semver-major"]
+    groups:
+      aspnetcore-dataprotection:
+        patterns:
+          - "Microsoft.AspNetCore.DataProtection*"
+        update-types:
+          - "minor"
+          - "patch"
+      entityframework-core:
+        patterns:
+          - "Microsoft.EntityFrameworkCore*"
+        update-types:
+          - "minor"
+          - "patch"

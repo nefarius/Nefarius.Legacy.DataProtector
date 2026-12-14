@@ -17,7 +17,9 @@ jobs:
       - name: Setup .Net SDK
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: 9.x
+          dotnet-version: |
+            8.x
+            10.x
 
       - name: Install XMLDoc2Markdown
         run: dotnet tool install -g Nefarius.Tools.XMLDoc2Markdown
@@ -26,7 +28,7 @@ jobs:
         run: dotnet build -c Release
 
       - name: Generate API docs
-        run: xmldoc2md ./bin/net8.0/${{ github.event.repository.name }}.dll ./docs/
+        run: xmldoc2md ./bin/net10.0/${{ github.event.repository.name }}.dll ./docs/
 
       - name: Check for changes
         id: check-for-changes
