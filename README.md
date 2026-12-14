@@ -28,6 +28,18 @@ other means.
 Since I already had to deal with EF (Core) and an MS SQL Server, I chose to backport an EF-based SQL Server backed key
 repository consumable both in ASP.NET Classic and Core from a single class library.
 
+## Supported frameworks
+
+The package ships three assets. A newer runtime uses the nearest compatible asset, so .NET 9 runs the `net8.0` build and .NET 11 (and later) runs the `net10.0` build.
+
+| App | Asset | Data Protection | Database |
+| --- | --- | --- | --- |
+| ASP.NET 4.x (`net472` and later) | `net472` | 10.0.x LTS | Entity Framework 6 |
+| ASP.NET Core on .NET 8 or .NET 9 | `net8.0` | 8.0.x | EF Core 8.0.x |
+| ASP.NET Core on .NET 10, .NET 11, and later | `net10.0` | 10.0.x LTS | EF Core 10.0.x |
+
+Each asset stays on the servicing line of its own major. The next major is taken when a new target framework is added, for example `net12.0` once that LTS ships.
+
 ## Usage
 
 The main advantage is getting SSO via shared cookies to work while not relying on a shared directory, but SQL database

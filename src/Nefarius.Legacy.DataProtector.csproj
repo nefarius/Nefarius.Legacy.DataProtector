@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <TargetFrameworks>net472;net8.0</TargetFrameworks>
+        <TargetFrameworks>net472;net8.0;net10.0</TargetFrameworks>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
         <LangVersion>latest</LangVersion>
@@ -13,22 +13,29 @@
 
     <!-- Common -->
     <ItemGroup>
-        <PackageReference Include="Microsoft.AspNetCore.DataProtection" Version="10.0.14" />
         <PackageReference Include="MinVer" Version="8.0.0">
           <PrivateAssets>all</PrivateAssets>
           <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
     </ItemGroup>
-    
-    <!-- ASP.NET 4.x -->
+
+    <!-- ASP.NET 4.x. Data Protection stays on the 10.0 LTS servicing line, which still ships net462. -->
     <ItemGroup Condition="'$(TargetFramework)' == 'net472'">
-        <PackageReference Include="Microsoft.AspNetCore.DataProtection.Extensions" Version="10.0.14" PrivateAssets="all" />
+        <PackageReference Include="Microsoft.AspNetCore.DataProtection" Version="10.0.16" />
+        <PackageReference Include="Microsoft.AspNetCore.DataProtection.Extensions" Version="10.0.16" />
         <PackageReference Include="EntityFramework" Version="6.5.2" />
     </ItemGroup>
 
-    <!-- ASP.NET Core -->
+    <!-- .NET 8 and .NET 9 consume this asset. Versions stay on the 8.0 servicing line so they match that shared framework. -->
     <ItemGroup Condition="'$(TargetFramework)' == 'net8.0'">
-        <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="9.0.2" />                
+        <PackageReference Include="Microsoft.AspNetCore.DataProtection" Version="8.0.34" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.34" />
+    </ItemGroup>
+
+    <!-- .NET 10 and later consume this asset. Versions stay on the 10.0 LTS servicing line. -->
+    <ItemGroup Condition="'$(TargetFramework)' == 'net10.0'">
+        <PackageReference Include="Microsoft.AspNetCore.DataProtection" Version="10.0.16" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.16" />
     </ItemGroup>
 
 </Project>
